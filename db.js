@@ -1,9 +1,8 @@
-// db.js
-const mysql = require('mysql2');
 require('dotenv').config();
+const mysql = require('mysql2');
 
 const db = mysql.createConnection({
-    host: process.env.DB_HOST || 'localhost',
+    host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
@@ -12,11 +11,13 @@ const db = mysql.createConnection({
 
 db.connect((err) => {
     if (err) {
-        console.error('MySQL connection failed:', err.stack);
+        console.error('Database connection failed!');
+        console.error('Error:', err.message);
         process.exit(1);
-    } else {
-        console.log('MySQL Connected Successfully!');
     }
+
+    const env = process.env.DB_HOST?.includes('localhost') ? 'LOCAL' : 'HOSTINGER (GLOBAL)';
+    console.log(`MySQL Connected → ${env} → ${process.env.DB_NAME}`);
 });
 
 module.exports = db;
